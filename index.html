@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Plenia · Estudio de validación del servicio de coordinación senior" />
+<title>Plenia · Estudio de validación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* =========================================================
+     PLENIA — Encuesta de validación
+     Diseño: navy + cream, tipografía editorial con Fraunces para
+     titulares e Inter para cuerpo. Accesible para seniors.
+     ========================================================= */
+  :root {
+    --navy: #1F3A93;
+    --navy-dark: #14276b;
+    --navy-soft: #eaf0fb;
+    --accent: #C97B3F;     /* terracota cálido para CTAs */
+    --accent-dark: #a96129;
+    --cream: #FAF6EE;
+    --paper: #FFFFFF;
+    --ink: #1A1F36;
+    --ink-soft: #4A5168;
+    --border: #E0D9CB;
+    --error: #B23A3A;
+    --success: #2E7D5B;
+    --shadow-sm: 0 1px 2px rgba(20,39,107,.06);
+    --shadow-md: 0 4px 16px rgba(20,39,107,.08);
+    --shadow-lg: 0 12px 40px rgba(20,39,107,.12);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--cream);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* fondo con sutil patrón geométrico */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(31,58,147,.04), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(201,123,63,.04), transparent 40%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .app {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* ---------- HEADER ---------- */
+  .header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 48px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 28px;
+    color: var(--navy);
+    letter-spacing: -.5px;
+  }
+  .brand-sub {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .step-label {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- PROGRESS ---------- */
+  .progress-wrap {
+    margin-bottom: 32px;
+  }
+  .progress {
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy), var(--accent));
+    border-radius: 4px;
+    width: 0%;
+    transition: width .5s cubic-bezier(.22,.61,.36,1);
+  }
+
+  /* ---------- SCREENS ---------- */
+  .screen { display: none; animation: fadeIn .4s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- HOME ---------- */
+  .hero {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .hero p {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .role-grid {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .role-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: left;
+    cursor: pointer;
+    transition: all .25s ease;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: var(--shadow-sm);
+    width: 100%;
+    font-family: inherit;
+  }
+  .role-card:hover {
+    border-color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .role-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--navy-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .role-text { flex: 1; }
+  .role-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .role-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .role-arrow {
+    color: var(--ink-soft);
+    font-size: 20px;
+    transition: transform .25s ease, color .25s ease;
+  }
+  .role-card:hover .role-arrow {
+    color: var(--navy);
+    transform: translateX(4px);
+  }
+
+  .home-note {
+    background: var(--navy-soft);
+    border-left: 3px solid var(--navy);
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .home-note strong { color: var(--navy); }
+
+  /* ---------- QUESTION ---------- */
+  .question {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    box-shadow: var(--shadow-md);
+  }
+  .q-meta {
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .q-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(22px, 3vw, 26px);
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -.3px;
+  }
+  .q-hint {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  /* ---------- OPTIONS ---------- */
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all .15s ease;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .option:hover {
+    border-color: var(--navy);
+    background: var(--navy-soft);
+  }
+  .option.selected {
+    border-color: var(--navy);
+    background: var(--navy-soft);
+    color: var(--navy-dark);
+  }
+  .option-marker {
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 1px;
+    position: relative;
+    transition: all .15s ease;
+  }
+  .option.selected .option-marker {
+    border-color: var(--navy);
+    background: var(--navy);
+  }
+  .option.selected .option-marker::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    background: white;
+    border-radius: 50%;
+  }
+  /* checkbox para multi */
+  .option.multi .option-marker { border-radius: 5px; }
+  .option.multi.selected .option-marker {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .option.multi.selected .option-marker::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 11px;
+    border: solid white;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+    background: transparent;
+    border-radius: 0;
+    inset: auto;
+  }
+  .option-label { flex: 1; }
+
+  .max-warning {
+    font-size: 13px;
+    color: var(--accent);
+    margin-top: -16px;
+    margin-bottom: 16px;
+    min-height: 18px;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  button.btn {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    transition: all .2s ease;
+    letter-spacing: .2px;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: white;
+    box-shadow: 0 2px 8px rgba(31,58,147,.25);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--navy-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(31,58,147,.35);
+  }
+  .btn-primary:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-soft);
+    padding: 14px 8px;
+  }
+  .btn-ghost:hover {
+    color: var(--navy);
+  }
+  .btn-ghost:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+  }
+
+  /* ---------- END SCREEN ---------- */
+  .end {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .end-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 28px;
+    border-radius: 50%;
+    background: var(--success);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-family: 'Fraunces', serif;
+    animation: pop .5s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .end h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 32px;
+    color: var(--navy);
+    margin-bottom: 16px;
+    letter-spacing: -.5px;
+  }
+  .end p {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+  .end-email {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    max-width: 440px;
+    margin: 32px auto 0;
+  }
+  .end-email label {
+    display: block;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    text-align: left;
+  }
+  .end-email input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 16px;
+    font-family: inherit;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    background: var(--paper);
+    margin-bottom: 12px;
+  }
+  .end-email input:focus {
+    outline: none;
+    border-color: var(--navy);
+  }
+  .end-email button {
+    width: 100%;
+  }
+  .end-email .submitted {
+    color: var(--success);
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  /* ---------- SENDING / ERROR ---------- */
+  .sending {
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 20px;
+    border: 3px solid var(--border);
+    border-top-color: var(--navy);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .sending p {
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .error-box {
+    background: #FFF2F0;
+    border: 1px solid var(--error);
+    color: var(--error);
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .error-box button {
+    margin-top: 12px;
+    background: var(--error);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .footer a { color: var(--navy); text-decoration: none; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 600px) {
+    .app { padding: 24px 16px 60px; }
+    .question { padding: 28px 22px; }
+    .role-card { padding: 20px; gap: 14px; }
+    .role-icon { width: 48px; height: 48px; font-size: 20px; }
+    .role-title { font-size: 18px; }
+    .nav { flex-direction: row-reverse; }
+    .btn-primary { flex: 1; }
+  }
+
+  /* ---------- TAMAÑO DE FUENTE INCREMENTABLE (SENIORS) ---------- */
+  .text-large { font-size: 19px; }
+  .text-large .q-title { font-size: 28px; }
+  .text-large .option { font-size: 18px; padding: 18px 20px; }
+
+  .text-toggle {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--ink-soft);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all .2s ease;
+  }
+  .text-toggle:hover { border-color: var(--navy); color: var(--navy); }
+  .text-toggle.active { background: var(--navy); color: white; border-color: var(--navy); }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <header class="header">
+    <div>
+      <div class="brand">Plenia</div>
+      <div class="brand-sub">Servicio Senior · Estudio</div>
+    </div>
+    <div class="header-right">
+      <button class="text-toggle" id="textToggle" title="Aumentar tamaño de letra" aria-label="Aumentar tamaño de letra">A+</button>
+      <div class="step-label" id="stepLabel"></div>
+    </div>
+  </header>
+
+  <div class="progress-wrap" id="progressWrap" style="display:none;">
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  </div>
+
+  <!-- HOME -->
+  <section class="screen active" id="screenHome">
+    <div class="hero">
+      <h1>Nos ayudas a entender cómo <em>organizar mejor</em> el día a día de las personas mayores.</h1>
+      <p>Cinco preguntas. Tres minutos. Tus respuestas son anónimas y se usan únicamente para investigación académica del Trabajo Fin de Máster.</p>
+    </div>
+
+    <div class="role-grid" id="roleGrid">
+      <button class="role-card" data-role="senior">
+        <div class="role-icon">M</div>
+        <div class="role-text">
+          <div class="role-title">Soy una persona mayor</div>
+          <div class="role-desc">Tengo 65 años o más y vivo de forma autónoma</div>
+        </div>
+        <div class="role-arrow">→</div>
+      </button>
+
+      <button class="role-card" data-role="family">
+        <div class="role-icon">F</div>
+        <div class="role-text">
+          <div class="role-title">Soy familiar de una persona mayor</div>
+          <div class="role-desc">Mi padre, madre o suegro/a tiene más de 65 años y vive de forma autónoma</div>
+        </div>
+        <div class="role-arrow">→</div>
+      </button>
+
+      <button class="role-card" data-role="pro">
+        <div class="role-icon">P</div>
+        <div class="role-text">
+          <div class="role-title">Soy profesional del sector</div>
+          <div class="role-desc">Trabajo con personas mayores: centro de día, residencia, clínica, servicios sociales</div>
+        </div>
+        <div class="role-arrow">→</div>
+      </button>
+    </div>
+
+    <div class="home-note">
+      <strong>Tus respuestas son anónimas.</strong> No recogemos ningún dato personal salvo que decidas dejárnoslo al final. Los datos se utilizan solo para esta investigación y no se comparten con terceros.
+    </div>
+  </section>
+
+  <!-- QUESTION -->
+  <section class="screen" id="screenQuestion">
+    <div class="question">
+      <div class="q-meta" id="qMeta"></div>
+      <h2 class="q-title" id="qTitle"></h2>
+      <div class="q-hint" id="qHint"></div>
+      <div class="options" id="optionsList"></div>
+      <div class="max-warning" id="maxWarning"></div>
+      <div class="nav">
+        <button class="btn btn-ghost" id="backBtn">← Atrás</button>
+        <button class="btn btn-primary" id="nextBtn" disabled>Siguiente →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENDING -->
+  <section class="screen" id="screenSending">
+    <div class="sending">
+      <div class="spinner"></div>
+      <p>Guardando tus respuestas…</p>
+      <div id="sendError"></div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section class="screen" id="screenEnd">
+    <div class="end">
+      <div class="end-icon">✓</div>
+      <h2>Gracias por participar</h2>
+      <p>Tus respuestas se han registrado correctamente. Cada respuesta nos ayuda a diseñar un servicio que funcione mejor para personas mayores y sus familias.</p>
+
+      <div class="end-email">
+        <label for="emailInput">Si quieres que te enviemos los resultados agregados del estudio, déjanos tu correo (opcional)</label>
+        <input type="email" id="emailInput" placeholder="tu@correo.com" />
+        <button class="btn btn-primary" id="emailBtn">Enviarme los resultados</button>
+        <div class="submitted" id="emailSubmitted" style="display:none;">✓ Gracias, te avisaremos cuando estén disponibles.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Plenia · TFM MBA · Estudio de validación de mercado · 2026<br />
+    <a href="#" onclick="location.reload();return false;">Volver al inicio</a>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   PLENIA — Lógica de encuesta con bifurcaciones
+   ===================================================================== */
+
+// === CONFIG: pega aquí la URL de tu Apps Script (Web App) ===
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzRN8ckgiXu9hXMI77FIusKFDnZ6KKsMStfKbVfC7S3YBoJDouLNHjsI38uXfBCwYIh/exec";
+
+// =====================================================================
+// DEFINICIÓN DE LAS TRES ENCUESTAS
+// Cada pregunta:
+//   id, role, title, hint?, type (single|multi), max? (para multi),
+//   options: [{value, label, next?, addBranch?}]
+//   next: id de la siguiente pregunta si se elige esta opción (sobrescribe el default)
+//   defaultNext: id de la siguiente pregunta si ninguna opción tiene next
+//   end: true para terminar tras esta pregunta
+// =====================================================================
+
+const SURVEYS = {
+  // ---------------- SENIORS ----------------
+  senior: {
+    title: "Persona mayor",
+    questions: {
+      s1: {
+        id: "s1",
+        title: "Pensando en tu día a día actual, ¿hay alguna de estas cosas que te resulte un poco cuesta arriba o que te gustaría llevar mejor?",
+        hint: "Puedes marcar hasta 3 opciones",
+        type: "multi",
+        max: 3,
+        options: [
+          { value: "citas", label: "Acordarme de las citas médicas o de gestiones que tengo pendientes" },
+          { value: "actividad", label: "Organizar el día con actividades que me apetezcan (salir, ver gente, moverme)" },
+          { value: "tramites", label: "Manejar trámites o papeleos (banco, recetas, ayudas)" },
+          { value: "compania", label: "Tener compañía o conversación con más frecuencia" },
+          { value: "ninguna", label: "La verdad es que llevo todo bien, no necesito ayuda con nada", exclusive: true, next: "s5" }
+        ],
+        defaultNext: "s2"
+      },
+      s2: {
+        id: "s2",
+        title: "Si alguien (una persona de confianza, no un sanitario) te ayudara a organizar mejor esas cosas y a tener un plan claro de la semana, ¿cómo te sentirías?",
+        type: "single",
+        options: [
+          { value: "aliviado", label: "Aliviado/a, me vendría bien que alguien me eche una mano", next: "s3" },
+          { value: "bien_si_no_decide", label: "Bien siempre que sea sin meterse en mis decisiones", next: "s3" },
+          { value: "raro", label: "Raro, me costaría aceptar que alguien externo entre en mi día a día", next: "s2bis" },
+          { value: "no_hace_falta", label: "No me hace falta, prefiero seguir como estoy", next: "s2bis" }
+        ]
+      },
+      s2bis: {
+        id: "s2bis",
+        title: "¿Qué es lo que más te frenaría?",
+        hint: "Pregunta adicional",
+        type: "single",
+        options: [
+          { value: "control", label: "Que sienta que me están controlando" },
+          { value: "otra_persona", label: "Que sea otra persona más en mi vida con la que tengo que tratar" },
+          { value: "contar_cosas", label: "Tener que contar mis cosas a alguien que no conozco" },
+          { value: "hijos", label: "Que mis hijos piensen que ya no me valgo" },
+          { value: "otra", label: "Otra razón" }
+        ],
+        defaultNext: "s3"
+      },
+      s3: {
+        id: "s3",
+        title: "¿Quién crees que debería decidir si tienes ese tipo de apoyo?",
+        type: "single",
+        options: [
+          { value: "yo_solo", label: "Yo, sin que nadie me lo proponga" },
+          { value: "yo_consultado", label: "Yo, pero hablándolo con mis hijos" },
+          { value: "hijos_primero", label: "Mis hijos primero y yo lo acepto si me parece bien" },
+          { value: "no_haria_falta", label: "No lo veo, no haría falta", next: "s5" }
+        ],
+        defaultNext: "s4"
+      },
+      s4: {
+        id: "s4",
+        title: "Si te imaginas a esa persona que te ayuda a organizar, ¿qué te gustaría más que hiciera?",
+        hint: "Puedes marcar hasta 3 opciones",
+        type: "multi",
+        max: 3,
+        options: [
+          { value: "llamada_semanal", label: "Llamarme una vez por semana para repasar lo que tengo previsto" },
+          { value: "recordar_citas", label: "Recordarme citas y ayudarme con gestiones (médico, banco, recetas)" },
+          { value: "proponer_actividades", label: "Proponerme actividades para no quedarme tanto en casa" },
+          { value: "hablar_hijos", label: "Hablar con mis hijos para que estén tranquilos sin tener que llamarme tanto" },
+          { value: "todas", label: "Todas las anteriores", exclusive: true }
+        ],
+        defaultNext: "s5"
+      },
+      s5: {
+        id: "s5",
+        title: "¿Cómo prefieres que se comunique contigo esa persona?",
+        type: "single",
+        options: [
+          { value: "telefono", label: "Llamada telefónica" },
+          { value: "whatsapp", label: "WhatsApp" },
+          { value: "presencial", label: "En persona, viniendo a verme" },
+          { value: "via_hijos", label: "Que hable directamente con mis hijos y ellos me cuentan" },
+          { value: "ninguno", label: "No me hace falta" }
+        ],
+        end: true
+      }
+    },
+    start: "s1"
+  },
+
+  // ---------------- FAMILIA ----------------
+  family: {
+    title: "Familiar",
+    questions: {
+      f1: {
+        id: "f1",
+        title: "Pensando en tus padres o suegros (mayores de 65, que viven de forma autónoma), ¿con cuál de estas frases te identificas más en este momento?",
+        type: "single",
+        options: [
+          { value: "todo_bien", label: "Todo va bien, no hay nada de qué preocuparse", next: "f5" },
+          { value: "pendiente", label: "Voy resolviendo cosas según surgen, pero siento que estoy todo el día pendiente" },
+          { value: "descuidando", label: "Hay cosas que se nos están descuidando y no sé bien por dónde empezar" },
+          { value: "susto", label: "Acabamos de pasar un susto o una situación que me ha hecho darme cuenta de que tengo que organizarlo mejor" },
+          { value: "no_aplica", label: "Mis padres ya no son autónomos / esta encuesta no aplica a mi caso", next: "end_descarte" }
+        ],
+        defaultNext: "f2"
+      },
+      f2: {
+        id: "f2",
+        title: "De estas situaciones, ¿cuáles vives con más frecuencia?",
+        hint: "Selección múltiple, sin límite",
+        type: "multi",
+        options: [
+          { value: "recordar", label: "Tengo que recordarles citas médicas o gestiones" },
+          { value: "soledad", label: "Me preocupa que se queden demasiado solos o inactivos" },
+          { value: "coordinar", label: "Coordino con varios profesionales o servicios sin que nadie lleve el hilo" },
+          { value: "hermanos", label: "Discuto con mis hermanos o pareja sobre quién hace qué" },
+          { value: "culpa", label: "Me siento culpable por no poder estar más encima" },
+          { value: "miedo", label: "Tengo la sensación de que en cualquier momento puede pasar algo" }
+        ],
+        defaultNext: "f3"
+      },
+      f3: {
+        id: "f3",
+        title: "Imagina un servicio en el que una persona de referencia (no sanitaria, no cuidadora) se encarga de organizar el día a día de tus padres: gestiona citas, propone un plan mensual, coordina con quien haga falta y te envía un resumen semanal para que tú no tengas que estar encima. ¿Cómo lo valorarías?",
+        type: "single",
+        options: [
+          { value: "muy_relevante", label: "Muy relevante, es justo lo que necesito ahora mismo", next: "f4_precio" },
+          { value: "relevante", label: "Relevante, lo consideraría seriamente si el precio es razonable", next: "f4_precio" },
+          { value: "util_no_urgente", label: "Lo veo útil pero no urgente", next: "f4_alt" },
+          { value: "no_aceptarian", label: "No lo veo, mis padres no aceptarían a alguien externo", next: "f4_obj" },
+          { value: "puedo_yo", label: "No lo veo, esto lo puedo hacer yo mismo/a", next: "f4_obj" }
+        ]
+      },
+      f4_precio: {
+        id: "f4_precio",
+        title: "¿Cuánto estarías dispuesto/a a pagar al mes por un servicio así?",
+        type: "single",
+        options: [
+          { value: "menos_150", label: "Menos de 150 €/mes" },
+          { value: "150_250", label: "Entre 150 y 250 €/mes" },
+          { value: "250_350", label: "Entre 250 y 350 €/mes" },
+          { value: "350_500", label: "Entre 350 y 500 €/mes" },
+          { value: "mas_500", label: "Más de 500 €/mes si el servicio es de alta intensidad" }
+        ],
+        defaultNext: "f5"
+      },
+      f4_alt: {
+        id: "f4_alt",
+        title: "¿Qué tendría que pasar para que un servicio así te parezca prioritario?",
+        type: "single",
+        options: [
+          { value: "susto_salud", label: "Que mis padres tuvieran un susto de salud" },
+          { value: "menos_tiempo", label: "Que yo cambie de trabajo o tenga menos tiempo" },
+          { value: "referencia_conocida", label: "Ver que a otra familia conocida le funciona" },
+          { value: "precio_bajo", label: "Que el precio sea claramente bajo" },
+          { value: "nunca", label: "No lo veo en ningún escenario" }
+        ],
+        defaultNext: "f5"
+      },
+      f4_obj: {
+        id: "f4_obj",
+        title: "¿Cuál es la razón principal por la que no lo verías?",
+        type: "single",
+        options: [
+          { value: "rechazo_padres", label: "Mis padres rechazarían cualquier figura externa" },
+          { value: "responsabilidad_mia", label: "Es responsabilidad mía, no se delega" },
+          { value: "no_confio", label: "No me fiaría de un servicio externo con mi familia" },
+          { value: "no_aporta", label: "No veo qué aporta más allá de lo que ya hago yo" },
+          { value: "caro", label: "Lo veo caro de partida" }
+        ],
+        defaultNext: "f5"
+      },
+      f5: {
+        id: "f5",
+        title: "Si pudieras contratar mañana este servicio, ¿qué te gustaría recibir tú como hijo/a, además de que se ocupen de tus padres?",
+        hint: "Puedes marcar hasta 3 opciones",
+        type: "multi",
+        max: 3,
+        options: [
+          { value: "resumen_semanal", label: "Un resumen semanal corto por WhatsApp" },
+          { value: "informe_mensual", label: "Un informe mensual escrito con cómo van las cosas" },
+          { value: "llamada_mensual", label: "Una llamada mensual de seguimiento conmigo" },
+          { value: "persona_referencia", label: "Acceso a una persona concreta a la que pueda escribir si tengo dudas" },
+          { value: "todo", label: "Todo lo anterior", exclusive: true },
+          { value: "ninguno", label: "No lo veo necesario en mi caso", exclusive: true }
+        ],
+        end: true
+      }
+    },
+    start: "f1"
+  },
+
+  // ---------------- PROFESIONALES ----------------
+  pro: {
+    title: "Profesional sociosanitario",
+    questions: {
+      p1: {
+        id: "p1",
+        title: "En su práctica profesional, ¿con qué frecuencia se encuentra con familias de personas mayores autónomas que necesitan apoyo organizativo no clínico (citas, rutinas, coordinación de recursos) pero que no son candidatas a servicios de dependencia?",
+        type: "single",
+        options: [
+          { value: "muy_frecuente", label: "Muy frecuentemente, es un perfil habitual en mi consulta o centro" },
+          { value: "cierta_frec", label: "Con cierta frecuencia, varias veces al mes" },
+          { value: "ocasional", label: "Ocasionalmente" },
+          { value: "rara_vez", label: "Rara vez, no es un perfil que me llegue", next: "p5" },
+          { value: "nunca", label: "Nunca", next: "p5" }
+        ],
+        defaultNext: "p2"
+      },
+      p2: {
+        id: "p2",
+        title: "Cuando llega ese perfil, ¿qué suele hacer actualmente?",
+        hint: "Puede marcar hasta 2 opciones",
+        type: "multi",
+        max: 2,
+        options: [
+          { value: "orientacion", label: "Le doy orientación general en consulta pero no derivo a ningún servicio específico" },
+          { value: "ss_municipales", label: "Le derivo a servicios sociales municipales" },
+          { value: "ayuda_domicilio", label: "Le sugiero ayuda a domicilio aunque sé que no es exactamente lo que necesita" },
+          { value: "mi_red", label: "Le derivo a algún profesional de mi red (psicólogo, fisio, trabajador social)" },
+          { value: "sin_recurso", label: "No tengo un recurso claro al que derivar para este perfil" }
+        ],
+        defaultNext: "p3"
+      },
+      p3: {
+        id: "p3",
+        title: "Existe un modelo de servicio basado en una figura de coordinación no clínica que organiza el día a día del senior autónomo, gestiona su agenda, coordina recursos externos y mantiene informada a la familia. No sustituye a ningún profesional sanitario ni asistencial. ¿Cómo valora la utilidad de un servicio así en su práctica?",
+        type: "single",
+        options: [
+          { value: "muy_util", label: "Muy útil, cubre un hueco real que veo cada semana", next: "p4_cond" },
+          { value: "util", label: "Útil, lo recomendaría en casos concretos", next: "p4_cond" },
+          { value: "util_no_practica", label: "Lo veo útil para la familia, pero no para mi práctica profesional", next: "p4_cond" },
+          { value: "no_encaja", label: "No le veo claro encaje, ya hay recursos que cubren esto", next: "p4_obj" },
+          { value: "confusion", label: "No le veo encaje y puede crear confusión con servicios clínicos", next: "p4_obj" }
+        ]
+      },
+      p4_cond: {
+        id: "p4_cond",
+        title: "¿Bajo qué condiciones derivaría a un servicio como este?",
+        hint: "Selección múltiple",
+        type: "multi",
+        options: [
+          { value: "acuerdo_formal", label: "Acuerdo formal de colaboración con protocolo de derivación claro" },
+          { value: "materiales", label: "Materiales informativos que pueda entregar a las familias" },
+          { value: "conocer_equipo", label: "Conocer al equipo y validar perfiles de los coordinadores" },
+          { value: "casos_uso", label: "Casos de uso documentados con resultados medibles" },
+          { value: "acuerdo_economico", label: "Acuerdo económico (comisión, fee de prescripción o gratuito sin contraprestación)" },
+          { value: "sin_requisitos", label: "Lo recomendaría sin requisitos específicos si confío en el servicio" }
+        ],
+        defaultNext: "p5"
+      },
+      p4_obj: {
+        id: "p4_obj",
+        title: "¿Cuál es la principal razón por la que no lo recomendaría?",
+        type: "single",
+        options: [
+          { value: "solape_prestaciones", label: "Riesgo de que el servicio se solape con prestaciones sociales existentes" },
+          { value: "etica_comercial", label: "Mi figura profesional no debe asociarse a recomendaciones comerciales" },
+          { value: "no_necesita", label: "El perfil senior autónomo no necesita este tipo de coordinación externa" },
+          { value: "interno_familia", label: "Las familias deben resolverlo internamente, no externalizando" },
+          { value: "sin_titulacion", label: "Dudo de la calidad o garantías sin titulación clínica" }
+        ],
+        defaultNext: "p5"
+      },
+      p5: {
+        id: "p5",
+        title: "Para que un servicio de coordinación senior sea creíble y derivable desde su perfil profesional, ¿qué tres elementos serían imprescindibles?",
+        hint: "Seleccione exactamente 3 opciones",
+        type: "multi",
+        max: 3,
+        min: 3,
+        options: [
+          { value: "formacion_acreditada", label: "Equipo con formación social, psicológica o gerontológica acreditada" },
+          { value: "protocolo_claro", label: "Protocolo claro de qué incluye y qué NO incluye el servicio" },
+          { value: "trazabilidad", label: "Trazabilidad documental (informes, plan, evolución)" },
+          { value: "rc_profesional", label: "Cobertura de RC profesional adecuada" },
+          { value: "coord_sanitaria", label: "Coordinación demostrable con sanitarios y servicios sociales cuando aplique" },
+          { value: "precios_transparentes", label: "Política de precios transparente y publicada" },
+          { value: "tarifa_accesible", label: "Modelo de tarifa accesible para clases medias" }
+        ],
+        end: true
+      }
+    },
+    start: "p1"
+  }
+};
+
+// =====================================================================
+// ESTADO
+// =====================================================================
+const state = {
+  role: null,
+  currentQ: null,
+  history: [],           // pila de IDs de preguntas para "Atrás"
+  answers: {},           // { qId: value | [values] }
+  startedAt: null,
+  uuid: null,
+  largeText: false
+};
+
+function uuid() {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0;
+    return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+  });
+}
+
+// =====================================================================
+// NAV / RENDER
+// =====================================================================
+const screens = ['Home', 'Question', 'Sending', 'End'];
+function showScreen(name) {
+  screens.forEach(s => {
+    document.getElementById('screen' + s).classList.toggle('active', s === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function getSurvey() { return SURVEYS[state.role]; }
+function getQ(id) { return getSurvey().questions[id]; }
+
+// Calcula progreso estimado: cuántas preguntas restan desde la actual
+// (recorre opciones por defecto para estimar la longitud del camino)
+function estimateRemaining(qId) {
+  let n = 0;
+  let cur = qId;
+  const seen = new Set();
+  while (cur && !seen.has(cur)) {
+    seen.add(cur);
+    const q = getQ(cur);
+    if (!q) break;
+    n++;
+    if (q.end) break;
+    // siguiente probable: primera opción con next, o defaultNext
+    let nxt = q.defaultNext;
+    if (!nxt) {
+      const opt = q.options.find(o => o.next);
+      if (opt) nxt = opt.next;
+    }
+    cur = nxt;
+  }
+  return n;
+}
+
+function updateProgress() {
+  const wrap = document.getElementById('progressWrap');
+  const bar = document.getElementById('progressBar');
+  const label = document.getElementById('stepLabel');
+
+  if (!state.currentQ) {
+    wrap.style.display = 'none';
+    label.textContent = '';
+    return;
+  }
+  wrap.style.display = 'block';
+  const done = state.history.length;
+  const remaining = estimateRemaining(state.currentQ);
+  const total = done + remaining;
+  const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+  bar.style.width = pct + '%';
+  label.textContent = `${done + 1} de ~${total}`;
+}
+
+function renderQuestion(qId) {
+  const q = getQ(qId);
+  if (!q) return;
+
+  state.currentQ = qId;
+
+  document.getElementById('qMeta').textContent = getSurvey().title;
+  document.getElementById('qTitle').textContent = q.title;
+  document.getElementById('qHint').textContent = q.hint || '';
+  document.getElementById('qHint').style.display = q.hint ? 'block' : 'none';
+
+  const list = document.getElementById('optionsList');
+  list.innerHTML = '';
+
+  const selected = state.answers[qId] || (q.type === 'multi' ? [] : null);
+
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option' + (q.type === 'multi' ? ' multi' : '');
+    btn.dataset.value = opt.value;
+
+    const isSel = q.type === 'multi'
+      ? Array.isArray(selected) && selected.includes(opt.value)
+      : selected === opt.value;
+    if (isSel) btn.classList.add('selected');
+
+    btn.innerHTML = `<span class="option-marker"></span><span class="option-label">${opt.label}</span>`;
+
+    btn.addEventListener('click', () => handleOptionClick(qId, opt));
+    list.appendChild(btn);
+  });
+
+  document.getElementById('maxWarning').textContent = '';
+  document.getElementById('backBtn').disabled = state.history.length === 0;
+
+  updateNextBtn();
+  updateProgress();
+  showScreen('Question');
+}
+
+function handleOptionClick(qId, opt) {
+  const q = getQ(qId);
+
+  if (q.type === 'single') {
+    state.answers[qId] = opt.value;
+    document.querySelectorAll('#optionsList .option').forEach(b => {
+      b.classList.toggle('selected', b.dataset.value === opt.value);
+    });
+  } else {
+    // multi
+    const cur = Array.isArray(state.answers[qId]) ? [...state.answers[qId]] : [];
+    const isExclusive = opt.exclusive === true;
+    const idx = cur.indexOf(opt.value);
+
+    if (idx >= 0) {
+      cur.splice(idx, 1);
+    } else {
+      if (isExclusive) {
+        // marcar solo esta
+        state.answers[qId] = [opt.value];
+        document.querySelectorAll('#optionsList .option').forEach(b => {
+          b.classList.toggle('selected', b.dataset.value === opt.value);
+        });
+        updateNextBtn();
+        return;
+      }
+      // si hay otra exclusiva ya marcada, quitarla
+      const exclusiveVals = q.options.filter(o => o.exclusive).map(o => o.value);
+      const filtered = cur.filter(v => !exclusiveVals.includes(v));
+      if (q.max && filtered.length >= q.max) {
+        document.getElementById('maxWarning').textContent = `Solo puedes seleccionar ${q.max} opciones.`;
+        return;
+      }
+      filtered.push(opt.value);
+      state.answers[qId] = filtered;
+
+      document.querySelectorAll('#optionsList .option').forEach(b => {
+        b.classList.toggle('selected', filtered.includes(b.dataset.value));
+      });
+      document.getElementById('maxWarning').textContent = '';
+      updateNextBtn();
+      return;
+    }
+    state.answers[qId] = cur;
+    document.querySelectorAll('#optionsList .option').forEach(b => {
+      b.classList.toggle('selected', cur.includes(b.dataset.value));
+    });
+    document.getElementById('maxWarning').textContent = '';
+  }
+  updateNextBtn();
+}
+
+function updateNextBtn() {
+  const q = getQ(state.currentQ);
+  const ans = state.answers[state.currentQ];
+  let ok = false;
+  if (q.type === 'single') ok = !!ans;
+  else {
+    const len = Array.isArray(ans) ? ans.length : 0;
+    if (q.min) ok = len >= q.min && (!q.max || len <= q.max);
+    else ok = len > 0;
+  }
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.disabled = !ok;
+
+  // texto del botón si es última probable
+  const isEnd = q.end;
+  nextBtn.textContent = isEnd ? 'Enviar respuestas' : 'Siguiente →';
+}
+
+function goNext() {
+  const q = getQ(state.currentQ);
+  const ans = state.answers[state.currentQ];
+
+  // determinar siguiente pregunta
+  let nextId = null;
+  if (q.type === 'single') {
+    const optMatch = q.options.find(o => o.value === ans);
+    if (optMatch && optMatch.next) nextId = optMatch.next;
+    else nextId = q.defaultNext;
+  } else {
+    // en multi: priorizar primera opción exclusiva con .next que esté seleccionada
+    const exclusiveSelected = q.options.find(o => o.exclusive && o.next && (ans || []).includes(o.value));
+    if (exclusiveSelected) nextId = exclusiveSelected.next;
+    else nextId = q.defaultNext;
+  }
+
+  // caso especial: descarte temprano
+  if (nextId === 'end_descarte') {
+    state.history.push(state.currentQ);
+    finishSurvey(true);
+    return;
+  }
+
+  if (q.end || !nextId) {
+    state.history.push(state.currentQ);
+    finishSurvey(false);
+    return;
+  }
+
+  state.history.push(state.currentQ);
+  renderQuestion(nextId);
+}
+
+function goBack() {
+  if (state.history.length === 0) {
+    // volver al home
+    state.role = null;
+    state.currentQ = null;
+    state.answers = {};
+    showScreen('Home');
+    document.getElementById('progressWrap').style.display = 'none';
+    document.getElementById('stepLabel').textContent = '';
+    return;
+  }
+  const prev = state.history.pop();
+  renderQuestion(prev);
+}
+
+// =====================================================================
+// ENVÍO
+// =====================================================================
+async function finishSurvey(isDescarte) {
+  showScreen('Sending');
+
+  const payload = {
+    uuid: state.uuid,
+    role: state.role,
+    started_at: state.startedAt,
+    finished_at: new Date().toISOString(),
+    duration_seconds: Math.round((Date.now() - new Date(state.startedAt).getTime()) / 1000),
+    descarte: isDescarte,
+    answers: state.answers,
+    answers_path: state.history.concat(state.currentQ),
+    user_agent: navigator.userAgent,
+    language: navigator.language
+  };
+
+  try {
+    // Si la URL no está configurada, guardamos en localStorage como fallback
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('REEMPLAZAR')) {
+      console.warn('APPS_SCRIPT_URL no configurada. Guardando localmente.');
+      const local = JSON.parse(localStorage.getItem('plenia_responses') || '[]');
+      local.push(payload);
+      localStorage.setItem('plenia_responses', JSON.stringify(local));
+      await new Promise(r => setTimeout(r, 600));
+      showScreen('End');
+      return;
+    }
+
+    // Apps Script con redirección requiere "no-cors" o text/plain para evitar preflight
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    showScreen('End');
+  } catch (err) {
+    console.error(err);
+    document.getElementById('sendError').innerHTML = `
+      <div class="error-box">
+        No hemos podido guardar tus respuestas. Comprueba tu conexión e inténtalo de nuevo.
+        <br><button onclick="finishSurvey(${isDescarte})">Reintentar</button>
+      </div>`;
+  }
+}
+
+// =====================================================================
+// EMAIL OPCIONAL
+// =====================================================================
+async function submitEmail() {
+  const email = document.getElementById('emailInput').value.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById('emailInput').focus();
+    return;
+  }
+  const payload = {
+    uuid: state.uuid,
+    role: state.role,
+    email_only: true,
+    email: email,
+    submitted_at: new Date().toISOString()
+  };
+  try {
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('REEMPLAZAR')) {
+      const local = JSON.parse(localStorage.getItem('plenia_emails') || '[]');
+      local.push(payload);
+      localStorage.setItem('plenia_emails', JSON.stringify(local));
+    } else {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    }
+    document.getElementById('emailSubmitted').style.display = 'block';
+    document.getElementById('emailBtn').disabled = true;
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+// =====================================================================
+// EVENTOS
+// =====================================================================
+document.querySelectorAll('.role-card').forEach(card => {
+  card.addEventListener('click', () => {
+    state.role = card.dataset.role;
+    state.uuid = uuid();
+    state.startedAt = new Date().toISOString();
+    state.history = [];
+    state.answers = {};
+    renderQuestion(getSurvey().start);
+  });
+});
+
+document.getElementById('nextBtn').addEventListener('click', goNext);
+document.getElementById('backBtn').addEventListener('click', goBack);
+document.getElementById('emailBtn').addEventListener('click', submitEmail);
+
+// Toggle de tamaño de texto
+document.getElementById('textToggle').addEventListener('click', () => {
+  state.largeText = !state.largeText;
+  document.body.classList.toggle('text-large', state.largeText);
+  document.getElementById('textToggle').classList.toggle('active', state.largeText);
+});
+
+// permitir Enter para avanzar
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && document.getElementById('screenQuestion').classList.contains('active')) {
+    if (!document.getElementById('nextBtn').disabled) goNext();
+  }
+});
+</script>
+</body>
+</html>
